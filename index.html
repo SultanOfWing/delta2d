@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Сайт-визитка</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg-main: #f5f7fb;
+      --bg-alt: #eef2f9;
+      --accent: #4b7bec;
+      --accent-soft: #dbe3ff;
+      --text-main: #222222;
+      --text-muted: #555555;
+      --card-bg: #ffffff;
+      --border-soft: #d7dde8;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-soft: 0 16px 35px rgba(15, 35, 52, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-main);
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.6rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #4b7bec, #3867d6);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(56, 103, 214, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease,
+        opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 32px rgba(56, 103, 214, 0.4);
+      opacity: 0.96;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: default;
+      box-shadow: none;
+      transform: none;
+    }
+
+    header.hero {
+      position: relative;
+      min-height: 80vh;
+      color: #ffffff;
+      overflow: hidden;
+      background-image:
+        linear-gradient(135deg, rgba(20, 30, 70, 0.65), rgba(60, 90, 180, 0.75)),
+        url("https://via.placeholder.com/1600x900?text=Hero+Image");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .hero-overlay {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .hero-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 0.75rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(10, 22, 45, 0.5);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-nav {
+      display: flex;
+      gap: 1.2rem;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .hero-nav a {
+      position: relative;
+    }
+
+    .hero-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.25rem;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      transition: width 0.2s ease;
+    }
+
+    .hero-nav a:hover::after {
+      width: 100%;
+    }
+
+    .hero-content {
+      padding: 3rem 0 1.5rem;
+      max-width: 540px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      max-width: 420px;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hero-tagline {
+      font-size: 0.9rem;
+      color: rgba(230, 236, 255, 0.9);
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      left: 50%;
+      bottom: 1.8rem;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.75rem;
+      color: rgba(240, 243, 255, 0.85);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      opacity: 0.9;
+    }
+
+    .hero-scroll-hint span {
+      width: 1px;
+      height: 36px;
+      border-radius: 999px;
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.3),
+        rgba(255, 255, 255, 0.9)
+      );
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-scroll-hint span::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: 0;
+      right: 0;
+      height: 40%;
+      background: rgba(255, 255, 255, 1);
+      animation: scrollPulse 1.5s infinite ease-in-out;
+    }
+
+    @keyframes scrollPulse {
+      0% { transform: translateY(0); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(150%); opacity: 0; }
+    }
+
+    main {
+      background-color: var(--bg-main);
+    }
+
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      max-width: 520px;
+    }
+
+    /* Carousel Section */
+    .carousel-section {
+      background: linear-gradient(135deg, #f9fbff, #eef2f9);
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+      margin-top: -3.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      overflow: hidden;
+      padding-bottom: 1.5rem;
+    }
+
+    .carousel-viewport {
+      overflow: hidden;
+      margin: 0 auto 1.5rem;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.45s ease;
+      will-change: transform;
+    }
+
+    .carousel-item {
+      flex: 0 0 60%;
+      margin: 0 10px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #dbe4ff, #f8f9ff);
+      position: relative;
+      overflow: hidden;
+      opacity: 0.5;
+      transform: scale(0.9);
+      transition: opacity 0.3s ease, transform 0.3s ease,
+        box-shadow 0.3s ease;
+      box-shadow: none;
+      cursor: pointer;
+    }
+
+    .carousel-item.is-active {
+      opacity: 1;
+      transform: scale(1);
+      box-shadow: 0 18px 40px rgba(79, 124, 255, 0.32);
+    }
+
+    .carousel-image-placeholder {
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #c5d3ff, #eef2ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #3f4d7a;
+    }
+
+    .carousel-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .carousel-arrows {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .carousel-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease,
+        box-shadow 0.15s ease;
+    }
+
+    .carousel-arrow:hover {
+      background: var(--accent-soft);
+      box-shadow: 0 6px 14px rgba(85, 112, 196, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .carousel-dots {
+      display: flex;
+      gap: 0.4rem;
+      justify-content: flex-end;
+      flex: 1;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #c3cce4;
+      cursor: pointer;
+      transition: width 0.18s ease, background 0.18s ease;
+    }
+
+    .carousel-dot.is-active {
+      width: 20px;
+      background: var(--accent);
+    }
+
+    .carousel-caption {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      min-height: 2.6em;
+    }
+
+    /* Alternating “chess” section */
+    .features-section {
+      margin-top: 2rem;
+    }
+
+    .features-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+    }
+
+    .feature-row {
+      display: flex;
+      gap: 1.8rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .feature-image,
+    .feature-text {
+      flex: 1 1 260px;
+    }
+
+    .feature-image {
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #e3ecff, #f7f9ff);
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      color: #3f4d7a;
+      font-weight: 600;
+    }
+
+    .feature-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .feature-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .features-grid .feature-row:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    /* FAQ */
+    .faq-section {
+      background: var(--bg-alt);
+      border-radius: 28px;
+      padding: 3rem 1.8rem;
+      margin-top: 2.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .faq-item {
+      border-radius: var(--radius-md);
+      background-color: var(--card-bg);
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--border-soft);
+      cursor: pointer;
+      transition: box-shadow 0.15s ease, border-color 0.15s ease,
+        transform 0.12s ease;
+    }
+
+    .faq-item:hover {
+      box-shadow: 0 10px 24px rgba(21, 43, 87, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .faq-question-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .faq-question {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .faq-toggle-icon {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      transition: transform 0.25s ease;
+    }
+
+    .faq-answer {
+      margin-top: 0.4rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease, opacity 0.2s ease;
+      opacity: 0;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+      opacity: 1;
+    }
+
+    .faq-item.open .faq-toggle-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Contact form */
+    .contact-section {
+      margin-top: 3rem;
+      padding-bottom: 4rem;
+    }
+
+    .contact-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 2rem 1.5rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-soft);
+      max-width: 640px;
+    }
+
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .contact-left,
+    .contact-right {
+      flex: 1 1 260px;
+    }
+
+    .contact-note {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .contact-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .contact-highlight {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .contact-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .form-field {
+      margin-bottom: 1rem;
+    }
+
+    .form-label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+
+    .form-input,
+    .phone-input input {
+      width: 100%;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      padding: 0.7rem 1rem;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease,
+        background-color 0.15s ease;
+      background-color: #fdfdff;
+    }
+
+    .form-input:focus,
+    .phone-input input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(75, 126, 236, 0.35);
+      background-color: #ffffff;
+    }
+
+    .phone-input {
+      display: flex;
+      align-items: center;
+      background-color: #fdfdff;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+    }
+
+    .phone-prefix {
+      padding: 0.7rem 0.9rem;
+      font-size: 0.95rem;
+      background-color: #f1f4ff;
+      color: #3f4d7a;
+      border-right: 1px solid var(--border-soft);
+      white-space: nowrap;
+    }
+
+    .phone-input input {
+      border: none;
+      border-radius: 0;
+    }
+
+    .error-text {
+      margin-top: 0.25rem;
+      font-size: 0.8rem;
+      color: #c0392b;
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .form-helper {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .form-status {
+      font-size: 0.85rem;
+      margin-top: 0.4rem;
+    }
+
+    .form-status.success {
+      color: #27ae60;
+    }
+
+    .form-status.error {
+      color: #c0392b;
+    }
+
+    footer {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 1.8rem 1rem 2.4rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-overlay {
+        padding: 1.2rem 1.1rem 3.2rem;
+      }
+
+      .hero-topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-nav {
+        gap: 0.8rem;
+        flex-wrap: wrap;
+      }
+
+      .hero-content {
+        padding-top: 2.2rem;
+        max-width: 100%;
+      }
+
+      .hero-cta-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .carousel-item {
+        flex: 0 0 80%;
+      }
+
+      .faq-section {
+        padding-inline: 1.2rem;
+      }
+
+      .contact-card {
+        padding-inline: 1.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .carousel-item {
+        flex: 0 0 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero -->
+  <header class="hero" id="top">
+    <div class="hero-overlay">
+      <div class="hero-topbar">
+        <div class="logo">Logo</div>
+        <nav class="hero-nav">
+          <a href="#gallery">Користування</a>
+          <a href="#features">Переваги</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Контакти</a>
+        </nav>
+      </div>
+
+      <div class="hero-content">
+        <h1 class="hero-title">Твоя чистота. Твій комфорт.<br />Твоя витяжка.</h1>
+        <p class="hero-subtitle">
+          Створи чистий і затишний простір для роботи — без пилу, шуму та зайвих турбот.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#contact" class="btn-primary">Ми перетелефонуемо вам</a>
+          <div class="hero-tagline">
+            Кожна деталь створена з думкою про ваш комфорт і здоров’я.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <div>Прокрутить вниз</div>
+      <span></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Carousel section -->
+    <section class="section carousel-section" id="gallery">
+      <h2 class="section-title">Користування витяжкою</h2>
+      <p class="section-subtitle">
+        Ми пропонуємо багатофункціональний інструмент для комфортної роботи протягом усієї процедури.
+      </p>
+
+      <div class="carousel-wrapper">
+        <div class="carousel-viewport">
+          <div class="carousel-track">
+            <div class="carousel-item is-active" data-caption="1 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.">
+              <div class="carousel-image-placeholder">
+                Photo 1
+              </div>
+            </div>
+            <div class="carousel-item" data-caption="2 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.">
+              <div class="carousel-image-placeholder">
+                Photo 2
+              </div>
+            </div>
+            <div class="carousel-item" data-caption="3 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.">
+              <div class="carousel-image-placeholder">
+                Photo 3
+              </div>
+            </div>
+            <div class="carousel-item" data-caption="4 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.">
+              <div class="carousel-image-placeholder">
+                Photo 4
+              </div>
+            </div>
+            <div class="carousel-item" data-caption="5 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.">
+              <div class="carousel-image-placeholder">
+                Photo 5
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-controls">
+          <div class="carousel-arrows">
+            <button class="carousel-arrow" type="button" id="carousel-prev" aria-label="Предыдущий слайд">
+              ‹
+            </button>
+            <button class="carousel-arrow" type="button" id="carousel-next" aria-label="Следующий слайд">
+              ›
+            </button>
+          </div>
+          <div class="carousel-dots" id="carousel-dots"></div>
+        </div>
+
+        <p class="carousel-caption" id="carousel-caption">Caption placeholder</p>
+      </div>
+    </section>
+
+    <!-- Chess layout section -->
+    <section class="section features-section" id="features">
+      <h2 class="section-title">Наші переваги</h2>
+      <p class="section-subtitle">
+        Працюємо чесно, відкрито й уважно — кожен клієнт для нас партнер, а не просто покупець.
+      </p>
+
+      <div class="features-grid">
+        <div class="feature-row">
+          <div class="feature-image">
+            Photo 1
+          </div>
+          <div class="feature-text">
+            <div class="feature-title">Потужність тяги</div>
+            <div class="feature-desc">
+              Встановлений сучасний вентилятор гарантує високу продуктивність, рівномірну тягу та надійну роботу без просідань потужності.
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row">
+          <div class="feature-image">
+            Photo 2
+          </div>
+          <div class="feature-text">
+            <div class="feature-title">Зменшений шум</div>
+            <div class="feature-desc">
+              Продумана звукоізоляція значно знижує рівень шуму, забезпечуючи комфортну та спокійну робочу атмосферу.
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row">
+          <div class="feature-image">
+            Photo 3
+          </div>
+          <div class="feature-text">
+            <div class="feature-title">Зібрано вручну</div>
+            <div class="feature-desc">
+              Кожна витяжка збирається вручну з ретельною перевіркою якості та увагою до кожної деталі.
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row">
+          <div class="feature-image">
+            Photo 4
+          </div>
+          <div class="feature-text">
+            <div class="feature-title">Гарантія та технічне обслуговування</div>
+            <div class="feature-desc">
+              Ми не відмовляємо клієнтам у підтримці — за потреби замінюємо компоненти та забезпечуємо чесне гарантійне обслуговування.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="faq-section">
+        <h2 class="section-title">Часті запитання</h2>
+        <p class="section-subtitle">
+          Зібрали відповіді на найчастіші запитання, щоб вам було ще простіше зробити вибір.
+        </p>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-question-row">
+              <div class="faq-question">Яка тривалість гарантії?</div>
+              <div class="faq-toggle-icon">⌄</div>
+            </div>
+            <div class="faq-answer">
+              Тривалиість гарантії складає 2 роки. 
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question-row">
+              <div class="faq-question">Ви робите обслуговування після закінчення гарантії?</div>
+              <div class="faq-toggle-icon">⌄</div>
+            </div>
+            <div class="faq-answer">
+              Після завершення гарантії ми продовжуємо обслуговування та ремонтуємо витяжки на комерційних умовах.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question-row">
+              <div class="faq-question">Протягом якого часу можна повернути пристрій, якщо він не підійшов?</div>
+              <div class="faq-toggle-icon">⌄</div>
+            </div>
+            <div class="faq-answer">
+              Повернення пристрою можливе протягом 14 днів з дати отримання відповідно до законодавства України.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question-row">
+              <div class="faq-question">Які варіанти доставки доступні?</div>
+              <div class="faq-toggle-icon">⌄</div>
+            </div>
+            <div class="faq-answer">
+              Доставка можлива Новою Поштою або особисто кур'єром, якщо ви в Одесі.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Callback Form -->
+    <section class="section contact-section" id="contact">
+      <h2 class="section-title">Ми зателефонуємо вам</h2>
+      <p class="section-subtitle">
+        Введіть свій номер, і наш фахівець зв’яжеться з вами найближчим часом для швидкої консультації.
+      </p>
+
+      <div class="contact-card">
+        <div class="contact-grid">
+          <div class="contact-left">
+            <p class="contact-note">
+              Форма допомагає нам швидко обробити запит і зв’язатися з вами. Дані захищені — використовуються лише для консультації.
+            </p>
+            <div class="contact-highlights">
+              <div class="contact-highlight">
+                <div class="contact-badge">1</div>
+                <div>Ви залишаєте свій номер телефону.</div>
+              </div>
+              <div class="contact-highlight">
+                <div class="contact-badge">2</div>
+                <div>Наш менеджер зв'яжеться з вами в Telegram, Viber або зателефонує.</div>
+              </div>
+              <div class="contact-highlight">
+                <div class="contact-badge">3</div>
+                <div>Далі — особисте спілкування та узгодження деталей.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-right">
+            <form id="callback-form" novalidate>
+              <div class="form-field">
+                <label for="name" class="form-label">Ім'я</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  class="form-input"
+                  placeholder="Як до вас звертатися?"
+                  required
+                />
+                <div class="error-text" id="name-error"></div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label">Телефон (Україна)</label>
+                <div class="phone-input">
+                  <span class="phone-prefix">+380</span>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="__ ___ __ __"
+                    inputmode="numeric"
+                    autocomplete="tel"
+                    required
+                  />
+                </div>
+                <div class="error-text" id="phone-error"></div>
+              </div>
+
+              <div class="form-footer">
+                <button type="submit" class="btn-primary" id="submit-btn">
+                  Надіслати заявку
+                </button>
+                <div class="form-helper">
+                  Натискаючи кнопку, ви погоджуєтесь на обробку
+                  введених вами даних.
+                </div>
+              </div>
+              <div class="form-status" id="form-status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Dimons. Усі права захищено. Використання матеріалів сайту можливе лише за згодою власника.
+  </footer>
+
+  <script>
+    // ========================
+    // Hero scroll animation
+    // ========================
+    (function () {
+      const hero = document.querySelector("header.hero");
+      const overlay = document.querySelector(".hero-overlay");
+
+      function onScroll() {
+        const scrollY = window.scrollY || window.pageYOffset;
+        const maxOffset = 300;
+        const offset = Math.min(scrollY, maxOffset);
+        const progress = offset / maxOffset;
+
+        overlay.style.transform = `translateY(${progress * 30}px)`;
+        overlay.style.opacity = String(1 - progress * 0.35);
+        hero.style.backgroundPosition = `center ${-progress * 20}px`;
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+    })();
+
+    // ========================
+    // Carousel logic
+    // ========================
+    (function () {
+      const track = document.querySelector(".carousel-track");
+      const items = Array.from(
+        document.querySelectorAll(".carousel-item")
+      );
+      const caption = document.getElementById("carousel-caption");
+      const prevBtn = document.getElementById("carousel-prev");
+      const nextBtn = document.getElementById("carousel-next");
+      const dotsContainer = document.getElementById("carousel-dots");
+
+      if (!track || items.length === 0) return;
+
+      let currentIndex = 0;
+
+      // Create dots
+      items.forEach((_, index) => {
+        const dot = document.createElement("div");
+        dot.className = "carousel-dot" + (index === 0 ? " is-active" : "");
+        dot.dataset.index = String(index);
+        dotsContainer.appendChild(dot);
+      });
+
+      const dots = Array.from(
+        document.querySelectorAll(".carousel-dot")
+      );
+
+      function updateCarousel() {
+        if (!items[currentIndex]) return;
+        const firstItem = items[0];
+        const rect = firstItem.getBoundingClientRect();
+        const style = window.getComputedStyle(firstItem);
+        const marginRight = parseFloat(style.marginRight) || 0;
+        const itemWidth = rect.width;
+        const offset = (itemWidth + marginRight) * currentIndex;
+
+        track.style.transform = `translateX(-${offset}px)`;
+
+        items.forEach((item, idx) => {
+          item.classList.toggle("is-active", idx === currentIndex);
+        });
+
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle("is-active", idx === currentIndex);
+        });
+
+        const text = items[currentIndex].dataset.caption || "";
+        caption.textContent = text;
+      }
+
+      function goTo(index) {
+        const total = items.length;
+        if (index < 0) index = total - 1;
+        if (index >= total) index = 0;
+        currentIndex = index;
+        updateCarousel();
+      }
+
+      prevBtn.addEventListener("click", () => goTo(currentIndex - 1));
+      nextBtn.addEventListener("click", () => goTo(currentIndex + 1));
+
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          const index = Number(dot.dataset.index || 0);
+          goTo(index);
+        });
+      });
+
+      items.forEach((item, idx) => {
+        item.addEventListener("click", () => goTo(idx));
+      });
+
+      window.addEventListener("resize", () => {
+        updateCarousel();
+      });
+
+      updateCarousel();
+    })();
+
+    // ========================
+    // FAQ accordion
+    // ========================
+    (function () {
+      const faqItems = document.querySelectorAll(".faq-item");
+      faqItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          const isOpen = item.classList.contains("open");
+          faqItems.forEach((i) => i.classList.remove("open"));
+          if (!isOpen) item.classList.add("open");
+        });
+      });
+    })();
+
+    // ========================
+    // Callback form + Telegram
+    // ========================
+    (function () {
+      const form = document.getElementById("callback-form");
+      const nameInput = document.getElementById("name");
+      const phoneInput = document.getElementById("phone");
+      const nameError = document.getElementById("name-error");
+      const phoneError = document.getElementById("phone-error");
+      const statusEl = document.getElementById("form-status");
+      const submitBtn = document.getElementById("submit-btn");
+
+      // ⚠️ Настрой здесь свои данные Telegram:
+      const TELEGRAM_BOT_TOKEN = "YOUR_BOT_TOKEN_HERE";
+      const TELEGRAM_CHAT_ID = "YOUR_CHAT_ID_HERE";
+
+      function validateName(value) {
+        const trimmed = value.trim();
+        if (!trimmed) {
+          return "Пожалуйста, укажите имя.";
+        }
+        if (trimmed.length < 2) {
+          return "Имя должно содержать хотя бы 2 символа.";
+        }
+        return "";
+      }
+
+      function validatePhone(value) {
+        const digits = value.replace(/\D/g, "");
+        if (!digits) {
+          return "Введите номер телефона.";
+        }
+        if (digits.length !== 9) {
+          return "Номер должен содержать 9 цифр после +380.";
+        }
+        return "";
+      }
+
+      function setStatus(message, type) {
+        statusEl.textContent = message;
+        statusEl.classList.remove("success", "error");
+        if (type) statusEl.classList.add(type);
+      }
+
+      async function sendToTelegram(name, phoneFull) {
+        // Важно: запрос из фронтенда раскрывает токен бота.
+        // Для продакшна лучше делать прокси на бэкенде.
+        if (
+          TELEGRAM_BOT_TOKEN === "YOUR_BOT_TOKEN_HERE" ||
+          TELEGRAM_CHAT_ID === "YOUR_CHAT_ID_HERE"
+        ) {
+          console.warn(
+            "Telegram token / chat_id не настроены. Отправка не выполняется."
+          );
+          return Promise.resolve({ fake: true });
+        }
+
+        const text =
+          "Новая заявка с сайта:\n" +
+          "Имя: " +
+          name +
+          "\n" +
+          "Телефон: " +
+          phoneFull;
+
+        const url =
+          "https://api.telegram.org/bot" +
+          TELEGRAM_BOT_TOKEN +
+          "/sendMessage";
+
+        const response = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: text,
+          }),
+        });
+
+        if (!response.ok) {
+          throw new Error("Telegram API error");
+        }
+
+        return response.json();
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        nameError.textContent = "";
+        phoneError.textContent = "";
+        setStatus("", "");
+
+        const nameValue = nameInput.value;
+        const phoneValue = phoneInput.value;
+
+        const nameValidationError = validateName(nameValue);
+        const phoneValidationError = validatePhone(phoneValue);
+
+        let hasError = false;
+
+        if (nameValidationError) {
+          nameError.textContent = nameValidationError;
+          hasError = true;
+        }
+        if (phoneValidationError) {
+          phoneError.textContent = phoneValidationError;
+          hasError = true;
+        }
+
+        if (hasError) {
+          return;
+        }
+
+        const phoneDigits = phoneValue.replace(/\D/g, "");
+        const phoneFull = "+380" + phoneDigits;
+
+        submitBtn.disabled = true;
+        setStatus("Отправляем заявку...", "");
+
+        try {
+          await sendToTelegram(nameValue.trim(), phoneFull);
+
+          setStatus(
+            "Заявка отправлена. Вы свяжетесь с клиентом в ближайшее время.",
+            "success"
+          );
+          form.reset();
+        } catch (error) {
+          console.error(error);
+          setStatus(
+            "Не удалось отправить заявку. Попробуйте ещё раз позже.",
+            "error"
+          );
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+    })();
+
+    // ========================
+    // Footer year
+    // ========================
+    (function () {
+      const yearEl = document.getElementById("year");
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+    })();
+  </script>
+</body>
+</html>

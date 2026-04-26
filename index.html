@@ -8,8 +8,8 @@
     :root {
       --bg-main: #f5f7fb;
       --bg-alt: #eef2f9;
-      --accent: #4b7bec;
-      --accent-soft: #dbe3ff;
+      --accent: #107acb;
+      --accent-soft: #cce4f5;
       --text-main: #222222;
       --text-muted: #555555;
       --card-bg: #ffffff;
@@ -51,12 +51,12 @@
       padding: 0.85rem 1.6rem;
       border-radius: 999px;
       border: none;
-      background: linear-gradient(135deg, #4b7bec, #3867d6);
+      background: #107acb;
       color: #ffffff;
       font-weight: 600;
       font-size: 0.95rem;
       cursor: pointer;
-      box-shadow: 0 12px 24px rgba(56, 103, 214, 0.35);
+      box-shadow: 0 12px 24px rgba(16, 122, 203, 0.35);
       transition: transform 0.15s ease, box-shadow 0.15s ease,
         opacity 0.15s ease;
       white-space: nowrap;
@@ -64,7 +64,7 @@
 
     .btn-primary:hover {
       transform: translateY(-1px);
-      box-shadow: 0 16px 32px rgba(56, 103, 214, 0.4);
+      box-shadow: 0 16px 32px rgba(16, 122, 203, 0.4);
       opacity: 0.96;
     }
 
@@ -81,7 +81,7 @@
       color: #ffffff;
       overflow: hidden;
       background-image:
-        linear-gradient(135deg, rgba(20, 30, 70, 0.65), rgba(60, 90, 180, 0.75)),
+        linear-gradient(135deg, rgba(5, 35, 65, 0.65), rgba(8, 70, 130, 0.75)),
         url("https://via.placeholder.com/1600x900?text=Hero+Image");
       background-size: cover;
       background-position: center;
@@ -109,15 +109,8 @@
     }
 
     .logo {
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      padding: 0.3rem 0.9rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      background: rgba(10, 22, 45, 0.5);
-      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
     }
 
     .hero-nav {
@@ -277,7 +270,7 @@
       flex: 0 0 60%;
       margin: 0 10px;
       border-radius: var(--radius-lg);
-      background: linear-gradient(135deg, #dbe4ff, #f8f9ff);
+      background: linear-gradient(135deg, #cce4f5, #f0f8ff);
       position: relative;
       overflow: hidden;
       opacity: 0.5;
@@ -291,18 +284,18 @@
     .carousel-item.is-active {
       opacity: 1;
       transform: scale(1);
-      box-shadow: 0 18px 40px rgba(79, 124, 255, 0.32);
+      box-shadow: 0 18px 40px rgba(16, 122, 203, 0.32);
     }
 
     .carousel-image-placeholder {
       aspect-ratio: 16 / 9;
-      background: linear-gradient(135deg, #c5d3ff, #eef2ff);
+      background: linear-gradient(135deg, #b8d9f0, #eaf4fb);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1rem;
       font-weight: 600;
-      color: #3f4d7a;
+      color: #0a4a7a;
     }
 
     .carousel-controls {
@@ -335,7 +328,7 @@
 
     .carousel-arrow:hover {
       background: var(--accent-soft);
-      box-shadow: 0 6px 14px rgba(85, 112, 196, 0.25);
+      box-shadow: 0 6px 14px rgba(16, 122, 203, 0.25);
       transform: translateY(-1px);
     }
 
@@ -391,13 +384,13 @@
 
     .feature-image {
       border-radius: var(--radius-lg);
-      background: linear-gradient(135deg, #e3ecff, #f7f9ff);
+      background: linear-gradient(135deg, #d8edf8, #f5fbff);
       padding: 1rem;
       display: flex;
       align-items: center;
       justify-content: center;
       min-height: 180px;
-      color: #3f4d7a;
+      color: #0a4a7a;
       font-weight: 600;
     }
 
@@ -568,7 +561,7 @@
     .form-input:focus,
     .phone-input input:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 1px rgba(75, 126, 236, 0.35);
+      box-shadow: 0 0 0 1px rgba(16, 122, 203, 0.35);
       background-color: #ffffff;
     }
 
@@ -584,8 +577,8 @@
     .phone-prefix {
       padding: 0.7rem 0.9rem;
       font-size: 0.95rem;
-      background-color: #f1f4ff;
-      color: #3f4d7a;
+      background-color: #e3f0fa;
+      color: #0a4a7a;
       border-right: 1px solid var(--border-soft);
       white-space: nowrap;
     }
@@ -686,7 +679,12 @@
   <header class="hero" id="top">
     <div class="hero-overlay">
       <div class="hero-topbar">
-        <div class="logo">Logo</div>
+        <div class="logo">
+          <svg viewBox="0 0 130 110" xmlns="http://www.w3.org/2000/svg" width="84" height="70" aria-label="Логотип Δ²">
+            <path fill-rule="evenodd" fill="#ffffff" d="M62 5 L116 98 L8 98 Z M62 23 L99 91 L38 91 L23 79 Z"/>
+            <text x="100" y="28" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="26" font-weight="700" fill="#ffffff">2</text>
+          </svg>
+        </div>
         <nav class="hero-nav">
           <a href="#gallery">Користування</a>
           <a href="#features">Переваги</a>
@@ -755,10 +753,10 @@
 
         <div class="carousel-controls">
           <div class="carousel-arrows">
-            <button class="carousel-arrow" type="button" id="carousel-prev" aria-label="Предыдущий слайд">
+            <button class="carousel-arrow" type="button" id="carousel-prev" aria-label="Попередній слайд">
               ‹
             </button>
-            <button class="carousel-arrow" type="button" id="carousel-next" aria-label="Следующий слайд">
+            <button class="carousel-arrow" type="button" id="carousel-next" aria-label="Наступний слайд">
               ›
             </button>
           </div>
@@ -842,7 +840,7 @@
               <div class="faq-toggle-icon">⌄</div>
             </div>
             <div class="faq-answer">
-              Тривалиість гарантії складає 2 роки. 
+              Тривалість гарантії складає 2 роки.
             </div>
           </div>
 
@@ -924,7 +922,7 @@
               </div>
 
               <div class="form-field">
-                <label class="form-label">Телефон (Україна)</label>
+                <label for="phone" class="form-label">Телефон (Україна)</label>
                 <div class="phone-input">
                   <span class="phone-prefix">+380</span>
                   <input
@@ -1017,9 +1015,10 @@
         const firstItem = items[0];
         const rect = firstItem.getBoundingClientRect();
         const style = window.getComputedStyle(firstItem);
+        const marginLeft = parseFloat(style.marginLeft) || 0;
         const marginRight = parseFloat(style.marginRight) || 0;
         const itemWidth = rect.width;
-        const offset = (itemWidth + marginRight) * currentIndex;
+        const offset = (itemWidth + marginLeft + marginRight) * currentIndex;
 
         track.style.transform = `translateX(-${offset}px)`;
 
@@ -1090,17 +1089,14 @@
       const statusEl = document.getElementById("form-status");
       const submitBtn = document.getElementById("submit-btn");
 
-      // ⚠️ Настрой здесь свои данные Telegram:
-      const TELEGRAM_BOT_TOKEN = "YOUR_BOT_TOKEN_HERE";
-      const TELEGRAM_CHAT_ID = "YOUR_CHAT_ID_HERE";
 
       function validateName(value) {
         const trimmed = value.trim();
         if (!trimmed) {
-          return "Пожалуйста, укажите имя.";
+          return "Будь ласка, вкажіть ім'я.";
         }
         if (trimmed.length < 2) {
-          return "Имя должно содержать хотя бы 2 символа.";
+          return "Ім'я має містити щонайменше 2 символи.";
         }
         return "";
       }
@@ -1108,10 +1104,10 @@
       function validatePhone(value) {
         const digits = value.replace(/\D/g, "");
         if (!digits) {
-          return "Введите номер телефона.";
+          return "Введіть номер телефону.";
         }
         if (digits.length !== 9) {
-          return "Номер должен содержать 9 цифр после +380.";
+          return "Номер має містити 9 цифр після +380.";
         }
         return "";
       }
@@ -1123,44 +1119,17 @@
       }
 
       async function sendToTelegram(name, phoneFull) {
-        // Важно: запрос из фронтенда раскрывает токен бота.
-        // Для продакшна лучше делать прокси на бэкенде.
-        if (
-          TELEGRAM_BOT_TOKEN === "YOUR_BOT_TOKEN_HERE" ||
-          TELEGRAM_CHAT_ID === "YOUR_CHAT_ID_HERE"
-        ) {
-          console.warn(
-            "Telegram token / chat_id не настроены. Отправка не выполняется."
-          );
-          return Promise.resolve({ fake: true });
-        }
-
-        const text =
-          "Новая заявка с сайта:\n" +
-          "Имя: " +
-          name +
-          "\n" +
-          "Телефон: " +
-          phoneFull;
-
-        const url =
-          "https://api.telegram.org/bot" +
-          TELEGRAM_BOT_TOKEN +
-          "/sendMessage";
-
-        const response = await fetch(url, {
+        const response = await fetch("/api/callback", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({
-            chat_id: TELEGRAM_CHAT_ID,
-            text: text,
-          }),
+          body: JSON.stringify({ name, phone: phoneFull }),
         });
 
         if (!response.ok) {
-          throw new Error("Telegram API error");
+          const data = await response.json().catch(() => ({}));
+          throw new Error(data.error || "Помилка сервера");
         }
 
         return response.json();
@@ -1197,20 +1166,20 @@
         const phoneFull = "+380" + phoneDigits;
 
         submitBtn.disabled = true;
-        setStatus("Отправляем заявку...", "");
+        setStatus("Надсилаємо заявку...", "");
 
         try {
           await sendToTelegram(nameValue.trim(), phoneFull);
 
           setStatus(
-            "Заявка отправлена. Вы свяжетесь с клиентом в ближайшее время.",
+            "Заявку прийнято. Ми зв'яжемося з вами найближчим часом.",
             "success"
           );
           form.reset();
         } catch (error) {
           console.error(error);
           setStatus(
-            "Не удалось отправить заявку. Попробуйте ещё раз позже.",
+            "Не вдалося надіслати заявку. Спробуйте ще раз пізніше.",
             "error"
           );
         } finally {
